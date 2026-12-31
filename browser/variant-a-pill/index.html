@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field notes · Meeting checklist</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h18v22H7zM4 10h6M4 16h6M4 22h6M13 16l3 3 6-7"/></svg>Field notes <span>Session only</span><a href="../../index.html">← Back to menu</a></header>
+<main>
+  <div class="hero">
+    <h1>Plan the next walk</h1>
+    <div class="eyebrow">Meeting checklist</div>
+    <p>Type an item or say “Add a water break” during a voice session.</p>
+    <form id="entry">
+      <input id="text" aria-label="New item" placeholder="New checklist item" maxlength="140" required>
+      <button>Add</button>
+    </form>
+    <button id="preview">Preview simulated voice offline</button>
+    <p id="nokey" role="status" hidden></p>
+    <p id="static" hidden><a href="https://github.com/jessepike/realtime-voice-kit#five-minute-start">Static preview · Run the local relay for live voice</a></p>
+  </div>
+  <section aria-label="Draft items">
+    <div class="row"><h2>Draft</h2><output id="count"></output></div>
+    <ul id="items"></ul>
+    <div class="row"><button id="review">Review draft</button><span id="receipt" role="status"></span></div>
+  </section>
+  <label>Live provider <select id="provider" disabled><option value="openai">OpenAI Realtime</option><option value="gemini">Gemini Live</option></select></label>
+  <footer>Changes stay in this tab. Starting voice sends audio to the selected provider for replies and transcription. Usage may incur charges. Use sample details only.</footer>
+  <p id="notice" role="alert"></p>
+</main>
+<button id="start" class="glass" aria-label="Start voice" title="Start voice" disabled>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="4" width="8" height="15" rx="4"/><path d="M8 15a8 8 0 0 0 16 0M16 23v5M12 28h8"/></svg>
+</button>
+<aside hidden aria-label="Voice session">
+  <div id="sheet" class="glass" hidden>
+    <label><input type="checkbox" id="brief"> Short replies</label>
+    <strong id="simulation" hidden>Simulation · Mic off</strong><div id="log" role="log"></div>
+  </div>
+  <div class="glass pill">
+    <span role="status" id="state"></span>
+    <button id="mute" disabled>Mute</button>
+    <button id="captions" aria-controls="sheet" aria-expanded="false" aria-label="CC transcript">CC</button>
+    <button id="stop">Stop</button>
+  </div>
+</aside>
+<audio autoplay playsinline></audio>
+<dialog aria-labelledby="title">
+  <form method="dialog">
+    <h2 id="title">Seal this checklist?</h2>
+    <div class="eyebrow">Manual approval · Voice off</div>
+    <p>This locks the list until you reload the page. Nothing is sent.</p>
+    <ul id="snapshot"></ul>
+    <div class="row"><button value="cancel" autofocus>Cancel</button><button value="seal">Seal list</button></div>
+  </form>
+</dialog>
+</body>
+</html>

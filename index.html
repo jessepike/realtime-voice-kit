@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice kit · Choose an interface</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./showcase/showcase.css">
+<script type="module" src="./showcase/showcase.mjs"></script>
+</head>
+<body>
+<header><nav><strong><i>▏▎▍▎▏</i> Voice kit</strong><a href="#browser">Browser</a><a href="#ios">iOS</a><span>Offline previews</span></nav></header>
+<main>
+<section class="intro">
+<div><h1>Choose a voice interface</h1>
+<small>Interface library &nbsp; / &nbsp; 05 options</small>
+<p>Try a conversation, then copy a build prompt for your app. These previews use no microphone or API credits.</p></div>
+<div class="providers"><div class="switch"><button aria-pressed="true">OpenAI Realtime (ChatGPT)</button><button aria-pressed="false">Gemini Live (Google)</button></div>
+<p id="trade" aria-live="polite"></p><a id="pricing" target="_blank" rel="noopener">Official API pricing ↗</a></div>
+</section>
+<h2 id="browser">Browser</h2><small class="count">02 options</small>
+<section class="grid">
+<article id="pill">
+<h3>Floating Ambient Pill</h3>
+<small>Browser A &nbsp; / &nbsp; Working code</small>
+<div class="stage paper">
+<div class="line"><b>Field notes</b><button class="review">Review draft</button></div>
+<h4>Plan the next walk</h4>
+<div class="tasks">✓ &nbsp; Choose a meeting point<br>○ &nbsp; Check the trail map<div hidden id="added">○ &nbsp; Water break</div></div>
+<button id="mic" aria-label="Start simulated voice"><svg viewBox="0 0 32 32"><rect x="12" y="4" width="8" height="15" rx="4"/><path d="M8 15a8 8 0 0 0 16 0M16 23v5M12 28h8"/></svg></button>
+<div id="captions" hidden>“Add a water break.”</div>
+<div id="controls" hidden><strong id="mode"></strong><button id="mute">Mute</button><button id="cc" aria-expanded="false">CC</button><button id="stop">Stop</button></div>
+</div>
+<p>Keep the page in view. Tap the mic to add a draft item by voice.</p>
+<a href="./browser/variant-a-pill/index.html">Open standalone checklist demo</a>
+<span class="note">Offline demo on static pages. Live voice requires the local relay.</span>
+</article>
+<article id="canvas">
+<h3>Voice-First Arrival Canvas</h3>
+<small>Browser B &nbsp; / &nbsp; Visual preview · to build</small>
+<div class="stage sky">
+<div class="line"><button id="rail" aria-expanded="false">☰ &nbsp; Safety</button><button class="review">Review draft</button></div>
+<div id="safety" hidden>Simulated audio only. Approval requires a manual choice.</div>
+<button id="orb" aria-label="Cycle voice states"></button>
+<b id="skyMode">Tap to talk</b>
+<div class="beads">●　●　●　●　●</div>
+</div>
+<p>Start with a conversation, with the task one step away.</p>
+</article>
+</section>
+<h2 id="ios">iOS</h2><small class="count">03 options</small>
+<section class="phones"></section>
+<h2>Shared safeguards</h2>
+<section class="strip">Browser A uses echo cancellation and an outbound RMS gate for laptop speakers. It supports barge-in, filters duplicate tool calls and disconnects on idle. Approval stops voice. The offline calibration harness checks turn handling.</section>
+</main>
+<dialog><h3>Seal the draft?</h3><small>Manual review · Voice off</small><p id="summary"></p><p>Preview only. No changes are saved.</p><form method="dialog"><button autofocus>Cancel</button> <button>Confirm preview</button></form></dialog>
+</body></html>

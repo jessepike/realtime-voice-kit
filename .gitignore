@@ -1,0 +1,17 @@
+node_modules/
+.env*
+*.pem
+*.key
+*.p12
+*secret*
+*credential*
+*.wav
+*.pcm
+*.mp3
+*.m4a
+*.webm
+.cache/
+tmp/
+*.log
+.DS_Store
+Thumbs.db

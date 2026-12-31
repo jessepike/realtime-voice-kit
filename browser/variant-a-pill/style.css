@@ -1,0 +1,128 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f7faff;
+  --surface-2: #f1f5f9;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-soft: #eef2f7;
+  --grid-dot: rgba(15, 23, 42, 0.042);
+
+  /* Default 20% Domain Accent (overridden per project) */
+  --accent: #172554;
+  --accent-hover: #0f1c3f;
+  --accent-signal: #1d4ed8;
+  --accent-soft: #eef4fc;
+  --accent-border: #c7d7ef;
+  --accent-ring: rgba(23, 37, 84, 0.16);
+  --accent-ink: #ffffff;
+  --hero-bg: linear-gradient(135deg, #f8fafc 0%, #eef4fc 58%, #f4f7fb 100%);
+  --hero-border: #d4dfee;
+
+  /* Semantic Status Tokens */
+  --ok: #047857;
+  --ok-soft: #ecfdf5;
+  --ok-border: #a7f3d0;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+  --navy: #0f172a;
+
+  /* Radii, Typography & Elevation */
+  --radius-hero: 18px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+  --shadow-focus: 0 14px 34px -12px rgba(15, 23, 42, 0.16);
+}
+
+:root {
+  color-scheme: light;
+  --accent: #125b53;
+  --accent-hover: #0d433e;
+  --accent-soft: #e0f4ef;
+  --accent-border: #b5ddd4;
+  --hero-bg: linear-gradient(115deg,#ecf8f5,#f7faff);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; color: var(--ink); background: var(--surface); font: 16px/1.5 var(--font) }
+header, .row, #entry, label, .pill { display: flex; align-items: center; gap: 10px }
+header { height: 54px; background: white; border-bottom: 1px solid var(--line); padding: 0 5%; font-weight: 650 }
+header span { margin-left: auto; font-weight: 400 }
+svg { width: 28px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+main { max-width: 700px; margin: clamp(24px,7vh,80px) auto 0; padding: 0 16px 120px }
+.hero, section { padding: clamp(20px,4vw,36px); border: 1px solid var(--line); border-radius: var(--radius-hero) }
+.hero { background: var(--hero-bg); border-color: var(--accent-border) }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 700; color: var(--accent) }
+h1 { margin: 10px 0; font: 650 clamp(28px,5vw,44px)/1.12 var(--display); letter-spacing: -.045em }
+h2 { font-size: 21px; margin: 0 }
+p { margin: 10px 0 22px; color: var(--ink-2) }
+button, input { font: inherit; accent-color: var(--accent) }
+button, #text { min-height: 44px; border: 1px solid var(--accent-border); border-radius: 24px; padding: 0 18px; background: white; color: var(--accent) }
+button { font-size: 14px; font-weight: 650; cursor: pointer }
+button:hover { background: var(--accent-soft) }
+button:disabled { opacity: .55; cursor: default }
+:focus-visible { outline: 3px solid var(--accent-signal); outline-offset: 2px }
+#entry button { background: var(--accent); color: white }
+#text { flex: 1; min-width: 0; color: var(--ink) }
+section { margin: 16px 0; background: white; box-shadow: var(--shadow-sm) }
+.row { justify-content: space-between }
+ul { list-style: none; padding: 0; margin: 12px 0 22px }
+li { border-bottom: 1px solid var(--line); padding: 12px 0; overflow-wrap: anywhere }
+input[type=checkbox] { width: 19px; height: 19px; flex: none; margin: 0 }
+label:has(:checked) { color: var(--accent) }
+footer, output, header span { color: #52617a; font-size: 14px }
+#notice { color: var(--danger); position: fixed; margin: 0; bottom: calc(24px + env(safe-area-inset-bottom)); right: 92px; max-width: calc(100vw - 110px); background: white; border-radius: 14px }
+#notice:not(:empty) { border: 1px solid var(--danger-border); padding: 8px 14px; box-shadow: var(--shadow-sm) }
+.glass { background: #ffffffed; -webkit-backdrop-filter: blur(20px) saturate(155%); backdrop-filter: blur(20px) saturate(155%); border: 1px solid #cbdedc; box-shadow: inset 0 2px white, 0 6px 20px #14383d20 }
+#start, aside { position: fixed; bottom: calc(24px + env(safe-area-inset-bottom)) }
+#start { right: 24px; width: 54px; height: 54px; padding: 0; border-radius: 50%; display: grid; place-items: center }
+aside { width: min(340px, 96vw); left: 50%; transform: translateX(-50%); font-size: 14px }
+.pill { border-radius: 28px; height: 52px; padding: 3px 6px 3px 14px; gap: 2px }
+.pill button { padding: 0 7px; min-width: 44px; background: transparent; border: 0 }
+#stop { color: var(--danger) }
+#state { flex: 1; font-weight: 600 }
+#state::before { content: ''; display: inline-block; margin-right: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--amber) }
+#state[data-mode=Listening]::before { background: var(--ok) }
+#state[data-mode=Muted]::before { background: var(--muted); border-radius: 1px }
+#state[data-mode=Speaking]::before { background: var(--accent-signal); animation: pulse 1s ease-in-out infinite alternate }
+@keyframes pulse { to { box-shadow: 0 0 0 4px var(--accent-ring) } }
+#sheet { max-height: min(220px,50vh); overflow: auto; overflow-wrap: anywhere; padding: 16px; border-radius: 16px; margin-bottom: 10px }
+#log p { margin: 12px 0 0 }
+dialog { width: min(460px,92vw); border: 2px solid #111; padding: 24px; background: white }
+dialog::backdrop { background: #fff; opacity: 1 }
+dialog, dialog * { color: #111 !important; border-color: #ccc; outline-color: #111 !important; transition: none; animation: none }
+dialog h2 { margin-top: 14px }
+dialog button { border: 1px solid #111; border-radius: 0 }
+dialog button:hover { background: #eee }
+dialog button[value=seal] { background: #111; color: white !important }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+
+#preview { background: transparent; border: none; padding: 0; margin-top: 6px; text-decoration: underline; text-underline-offset: 4px }
+#items li { display: flex; align-items: center; gap: 12px; padding: 4px 0 }
+#items label { flex: 1; min-width: 0; min-height: 44px }
+#items button { border: none; padding: 0 6px; color: #52617a }
+body:has(aside:not([hidden])) #notice { position: static; max-width: none; margin-top: 12px }
+body:has(#sheet:not([hidden])) main { padding-bottom: 340px }
+#simulation { display: block; color: var(--accent) }
+
+#provider { font: inherit; background: white; color: var(--accent); border: 1px solid var(--accent-border); border-radius: 12px; padding: 9px }
+footer { margin-top: 14px }
+header a { color: var(--accent); font-size: 14px; margin-left: 8px }
+#static, #nokey { margin: 12px 0 0; font-size: 14px }
+#static a { color: var(--accent) }
+body.static #preview { background: var(--accent); color: white; text-decoration: none; padding: 0 20px; margin-top: 12px }
+.eyebrow { margin-bottom: 14px }
+h1 { margin-bottom: 4px }
+@media (max-width: 480px) { header span { display: none } header a { margin-left: auto } }
