@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "case": "review-pending-edit",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "events": [
+    [0, "ready"],
+    [10, "tool.pending", ["a"]],
+    [20, "review"],
+    [30, "tool.resolve", "a"],
+    [40, "caption.late"]
+  ],
+  "expect": {"draft": [], "results": {}, "continuations": {"openai": 0, "gemini": 0}, "openTracks": 0, "captions": 0, "localRelease": "released", "remoteTermination": "unknown", "connections": 1}
+}

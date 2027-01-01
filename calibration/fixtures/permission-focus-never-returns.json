@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "case": "permission-focus-never-returns",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "events": [
+    [0, "permission.pending"],
+    [10, "focus.lost"],
+    [20, "ready"],
+    [6000, "wait"]
+  ],
+  "expect": {"openTracks": 0, "ended": "Page lost focus", "localRelease": "released", "connections": 1}
+}

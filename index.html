@@ -1,56 +1,133 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Voice kit · Choose an interface</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Realtime Voice Kit · Choose a voice interface</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./showcase/showcase.css">
+<link rel="stylesheet" href="./browser/components/views.css">
 <script type="module" src="./showcase/showcase.mjs"></script>
 </head>
 <body>
-<header><nav><strong><i>▏▎▍▎▏</i> Voice kit</strong><a href="#browser">Browser</a><a href="#ios">iOS</a><span>Offline previews</span></nav></header>
-<main>
-<section class="intro">
-<div><h1>Choose a voice interface</h1>
-<small>Interface library &nbsp; / &nbsp; 05 options</small>
-<p>Try a conversation, then copy a build prompt for your app. These previews use no microphone or API credits.</p></div>
-<div class="providers"><div class="switch"><button aria-pressed="true">OpenAI Realtime (ChatGPT)</button><button aria-pressed="false">Gemini Live (Google)</button></div>
-<p id="trade" aria-live="polite"></p><a id="pricing" target="_blank" rel="noopener">Official API pricing ↗</a></div>
-</section>
-<h2 id="browser">Browser</h2><small class="count">02 options</small>
-<section class="grid">
-<article id="pill">
-<h3>Floating Ambient Pill</h3>
-<small>Browser A &nbsp; / &nbsp; Working code</small>
-<div class="stage paper">
-<div class="line"><b>Field notes</b><button class="review">Review draft</button></div>
-<h4>Plan the next walk</h4>
-<div class="tasks">✓ &nbsp; Choose a meeting point<br>○ &nbsp; Check the trail map<div hidden id="added">○ &nbsp; Water break</div></div>
-<button id="mic" aria-label="Start simulated voice"><svg viewBox="0 0 32 32"><rect x="12" y="4" width="8" height="15" rx="4"/><path d="M8 15a8 8 0 0 0 16 0M16 23v5M12 28h8"/></svg></button>
-<div id="captions" hidden>“Add a water break.”</div>
-<div id="controls" hidden><strong id="mode"></strong><button id="mute">Mute</button><button id="cc" aria-expanded="false">CC</button><button id="stop">Stop</button></div>
-</div>
-<p>Keep the page in view. Tap the mic to add a draft item by voice.</p>
-<a href="./browser/variant-a-pill/index.html">Open standalone checklist demo</a>
-<span class="note">Offline demo on static pages. Live voice requires the local relay.</span>
-</article>
-<article id="canvas">
-<h3>Voice-First Arrival Canvas</h3>
-<small>Browser B &nbsp; / &nbsp; Visual preview · to build</small>
-<div class="stage sky">
-<div class="line"><button id="rail" aria-expanded="false">☰ &nbsp; Safety</button><button class="review">Review draft</button></div>
-<div id="safety" hidden>Simulated audio only. Approval requires a manual choice.</div>
-<button id="orb" aria-label="Cycle voice states"></button>
-<b id="skyMode">Tap to talk</b>
-<div class="beads">●　●　●　●　●</div>
-</div>
-<p>Start with a conversation, with the task one step away.</p>
-</article>
-</section>
-<h2 id="ios">iOS</h2><small class="count">03 options</small>
-<section class="phones"></section>
-<h2>Shared safeguards</h2>
-<section class="strip">Browser A uses echo cancellation and an outbound RMS gate for laptop speakers. It supports barge-in, filters duplicate tool calls and disconnects on idle. Approval stops voice. The offline calibration harness checks turn handling.</section>
+<header><nav class="shell topbar" aria-label="Main">
+  <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14v4M9 8v16M15 3v26M21 10v12M27 13v6"/></svg>Realtime Voice Kit</strong>
+  <a href="#browser">Browser</a><a href="#mobile">Mobile</a><a href="#setup">Setup</a>
+</nav></header>
+<main class="shell">
+  <section class="hero">
+    <h1>Choose a voice interface</h1>
+    <p>Try “Add a water break” in two layouts. The conversation is simulated. <br>No microphone or provider connection.</p>
+    <div class="actions">
+      <button class="primary" id="try"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3.5v13L16 10Z"/></svg>Try a conversation</button>
+      <button id="how">See how it fits</button>
+    </div>
+    <svg class="signal" viewBox="0 0 460 200" aria-hidden="true" fill="none">
+      <defs><linearGradient id="fade"><stop stop-color="#b7dafa" stop-opacity="0"/><stop offset=".38" stop-color="#3786e2"/><stop offset=".66" stop-color="#1558d6"/><stop offset="1" stop-color="#85beff" stop-opacity="0"/></linearGradient></defs>
+      <g stroke="url(#fade)" id="contours"></g>
+    </svg>
+  </section>
+
+  <section class="workspace" id="browser" aria-labelledby="browser-title">
+    <div class="choices">
+      <h2 id="browser-title">Browser</h2>
+      <div class="layouts" role="group" aria-label="Browser layout">
+        <button id="choose-a" aria-pressed="true">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="M7 11h15M7 15h9"/><rect x="14" y="19" width="12" height="4" rx="2" fill="currentColor"/></svg>
+          <span><b>Floating pill</b><small>Browser A · Task first</small></span>
+        </button>
+        <button id="choose-b" aria-pressed="false">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="4"/><circle cx="16" cy="14" r="4"/><path d="M3 21q5-2 13 0t13 0"/></svg>
+          <span><b>Arrival canvas</b><small>Browser B · Voice first</small></span>
+        </button>
+      </div>
+      <p id="fit">Keep a checklist in view while you talk. Switch layouts anytime to see the same draft.</p>
+      <button id="parts" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Show parts</span></button>
+    </div>
+
+    <div class="stage" data-view="a">
+      <div class="stage-head">
+        <span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6M5 10v1a7 7 0 0 0 11.8 5M19 10v1a7 7 0 0 1-.3 2M12 18v4m-4 0h8M2 2l20 20"/></svg>Simulation · Mic off</span>
+        <button id="review">Review draft</button>
+      </div>
+      <details class="part"><summary>Review · Host</summary>Voice stops first. The host checks release and shows a snapshot for your decision.</details>
+      <voice-arrival hidden question="What should we add to the walk?"></voice-arrival>
+      <section class="draft" aria-labelledby="walk">
+        <div class="line"><h3 id="walk">Plan the next walk</h3><span id="count"></span></div>
+        <ul id="items"></ul>
+        <form id="entry">
+          <input type="text" id="text" maxlength="140" required placeholder="Type an item" aria-label="New item" autocomplete="off">
+          <button type="submit">Add</button>
+        </form>
+        <details class="part"><summary>Draft · Host</summary>Typing and voice use the same list. Only a current request can change it. Edit or remove any item before sealing.</details>
+      </section>
+      <voice-pill></voice-pill>
+      <p id="notice" tabindex="-1" hidden></p>
+      <p id="status" role="status" aria-atomic="true" class="sr"></p>
+    </div>
+  </section>
+
+  <details id="integration" class="guide">
+    <summary>How the conversation works</summary>
+    <div class="guide-body">
+      <section>
+        <h3>Offline timeline</h3>
+        <ol id="timeline"></ol>
+        <p>Interrupt cuts the reply short and keeps the row. Stop clears the captions. Review waits for local release, then Cancel returns you to the draft with voice off.</p>
+      </section>
+      <section>
+        <h3>Keyboard and screen readers</h3>
+        <p>Focus moves to Stop on start. Escape stops voice, cancels an edit or dismisses Review. The page announces state changes and draft results. The signal graphic stays silent.</p>
+        <h3>Attach a view</h3>
+        <p>Load the component stylesheet and a <code>&lt;voice-pill&gt;</code> or <code>&lt;voice-arrival&gt;</code>. Give both the same controller. The host supplies the draft callbacks and calls <code>review()</code> before showing the snapshot.</p>
+<pre><code>import './browser/components/views.mjs'
+import { createWalk } from './showcase/walk.mjs'
+
+const walk = createWalk({ add, revision })
+for (const view of document.querySelectorAll(
+  'voice-pill, voice-arrival'
+)) view.controller = walk</code></pre>
+        <p><code>add(text)</code> updates the draft and returns true. <code>revision()</code> reports its version. Increase it on every change. Call <code>walk.stop()</code> before removing the owner.</p>
+      </section>
+    </div>
+  </details>
+
+  <section id="setup">
+    <h2>Use it in your app</h2>
+    <p>Choose a provider for the starter prompts. The demo stays offline.</p>
+    <div class="actions">
+      <div class="switch" role="group" aria-label="Provider for starter prompts">
+        <button aria-pressed="true">OpenAI Realtime</button><button aria-pressed="false">Gemini Live</button>
+      </div>
+      <button class="copy" id="browser-copy">Copy starter prompt</button>
+    </div>
+    <details class="guide">
+      <summary>Provider details and local setup</summary>
+      <p id="trade"></p>
+      <p>Live calls require a local relay and a separately billed API account. Test with your provider before relying on live voice.</p>
+      <div class="actions"><a href="./browser/variant-a-pill/index.html">Open standalone checklist demo</a><a id="pricing" target="_blank" rel="noopener">Official API pricing ↗</a></div>
+    </details>
+    <a id="mic-check" hidden>Check this microphone locally</a>
+  </section>
+
+  <section id="mobile">
+    <h2>Mobile</h2>
+    <p>Explore the controls. These designs use no device audio.</p>
+    <div class="phones" id="ios"></div>
+    <article class="android">
+      <h3>Android</h3>
+      <small>Planned · No sample yet</small>
+      <p>The proposed Compose layout keeps voice controls above the current task.</p>
+    </article>
+  </section>
+  <footer class="foot">Browser simulation · Changes last until reload. Live audio and mobile devices still need testing.</footer>
 </main>
-<dialog><h3>Seal the draft?</h3><small>Manual review · Voice off</small><p id="summary"></p><p>Preview only. No changes are saved.</p><form method="dialog"><button autofocus>Cancel</button> <button>Confirm preview</button></form></dialog>
-</body></html>
+<dialog aria-labelledby="decision" aria-describedby="effect">
+  <h2 id="decision">Seal this draft?</h2>
+  <p>Manual review · Voice off</p>
+  <ul id="snapshot"></ul>
+  <p id="effect">Sealing locks this list until you reload the page. Nothing is sent or saved.</p>
+  <form method="dialog" class="actions"><button id="cancel" value="cancel" autofocus>Cancel</button><button id="seal" value="seal">Seal draft</button></form>
+</dialog>
+</body>
+</html>

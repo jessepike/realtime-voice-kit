@@ -1,16 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { encoder, resampler } from './pcm.mjs'
+import { lookahead } from './lookahead.mjs'
 import { geminiTools } from './gemini.mjs'
 
 test('80 ms lookahead, signed little-endian PCM, speaker reset and mute',() => {
-  const encode = encoder()
+  const core = lookahead(16000), encode = encoder(core)
   const frame = new Float32Array(320).fill(-.5)
-  const sample = (speaker=false,muted=false) => new DataView(encode(frame,speaker,muted)).getInt16(0,true)
+  const sample = () => new DataView(encode(frame)).getInt16(0,true)
   for(let i=0;i<4;i++) assert.equal(sample(),0)
   assert.equal(sample(),-16383)
-  assert.equal(sample(true),0)
-  assert.equal(sample(true,true),0)
+  core.play(true)
+  assert.equal(sample(),0)
+  core.reset({mute:true})
+  for(let i=0;i<8;i++) assert.equal(sample(),0)
 })
 test('batch deduplication and cancellation return one Gemini envelope',async () => {
   const sent = [], calls = []
@@ -34,7 +37,7 @@ test('teardown suppresses late function results',async () => {
 })
 
 test('constrained socket waits for setup, handles interruption and stops before review',async t => {
-  const sent = [], states = [], said = []
+  const sent = [], states = [], said = [], reasons = []
   let socket, source, port, released = false
   const track = {stop(){released = true}}
   const stream = {getTracks:()=>[track], getAudioTracks:()=>[track]}
@@ -48,7 +51,7 @@ test('constrained socket waits for setup, handles interruption and stops before 
       async resume() {}
       async close() {}
       createMediaStreamSource(){return {connect:n=>n}}
-      createBuffer(){return {duration:.02,getChannelData:()=>new Float32Array(1)}}
+      createBuffer(_,length,rate){return {duration:length/rate,getChannelData:()=>new Float32Array(length)}}
       createBufferSource(){return source = {connect(){},start(){},stop(){this.done=true}}}
     },
     AudioWorkletNode:class { port = port = {postMessage(){}}; connect(){} disconnect(){} },
@@ -65,16 +68,16 @@ test('constrained socket waits for setup, handles interruption and stops before 
   }
   const {connectGemini} = await import('./gemini.mjs')
   t.mock.timers.enable({apis:['setTimeout','setInterval']})
-  const client = connectGemini({status:s=>states.push(s),ended(){},execute(){},transcript:(...a)=>said.push(a)})
+  const client = connectGemini({status:s=>states.push(s),ended:r=>reasons.push(r),execute(){},transcript:(...a)=>said.push(a)})
   t.after(()=>client.stop())
   await new Promise(resolve=>setImmediate(resolve))
   assert.equal(socket.url,'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=auth_tokens%2Fmock-credential')
   socket.onopen()
-  port.onmessage({data:new ArrayBuffer(640)})
+  port.onmessage({data:{epoch:0,pcm:new ArrayBuffer(640)}})
   assert.deepEqual(sent,[{setup:{model:'demo'}}])
   const emit = msg=>socket.onmessage({data:JSON.stringify(msg)})
   await emit({setupComplete:{}})
-  port.onmessage({data:new ArrayBuffer(640)})
+  port.onmessage({data:{epoch:0,pcm:new ArrayBuffer(640)}})
   assert.equal(sent[1].realtimeInput.audio.mimeType,'audio/pcm;rate=16000')
   await emit({serverContent:{modelTurn:{parts:[{inlineData:{mimeType:'audio/pcm;rate=24000',data:'AAA='}}]}}})
   assert.equal(states.at(-1),'Speaking')
@@ -88,17 +91,9 @@ test('constrained socket waits for setup, handles interruption and stops before 
   await emit({serverContent:{interrupted:true}})
   assert.ok(source.done)
   assert.equal(states.at(-1),'Listening')
-  // The turn that follows an interruption must not close the user's new line.
   said.length = 0
-  await emit({serverContent:{turnComplete:true}})
-  t.mock.timers.tick(1000)
+  await emit({serverContent:{inputTranscription:{text:'heard'},turnComplete:true}})
   assert.deepEqual(said,[['Assistant']])
-  said.length = 0
-  await emit({serverContent:{turnComplete:true}})
-  await emit({serverContent:{inputTranscription:{text:'late'}}})
-  assert.deepEqual(said,[['Assistant'],['You','late',true]])
-  t.mock.timers.tick(1000)
-  assert.deepEqual(said.at(-1),['You'])
   client.mute()
   assert.equal(states.at(-1),'Muted')
   assert.deepEqual(sent.at(-1),{realtimeInput:{audioStreamEnd:true}})
@@ -109,7 +104,23 @@ test('constrained socket waits for setup, handles interruption and stops before 
   client.mute()
   t.mock.timers.tick(30000)
   assert.equal(sent.length,before+3)
-  client.stop()
+  // Two toggles started two new epochs. Packets queued before them are dropped.
+  for (const epoch of [0,1]) port.onmessage({data:{epoch,pcm:new ArrayBuffer(640)}})
+  assert.equal(sent.length,before+3)
+  port.onmessage({data:{epoch:2,pcm:new ArrayBuffer(640)}})
+  assert.equal(sent.length,before+4)
+  // Thirty seconds of unplayed reply is the limit. The chunk that crosses it ends the session.
+  const second = Buffer.alloc(48000).toString('base64')
+  const chunk = ()=>emit({serverContent:{modelTurn:{parts:[{inlineData:{mimeType:'audio/pcm;rate=24000',data:second}}]}}})
+  for (let i=0;i<30;i++) await chunk()
+  assert.deepEqual(reasons,[])
+  // Later parts of the same message stay silent too.
+  const part = {inlineData:{mimeType:'audio/pcm;rate=24000',data:second}}, last = source
+  await emit({serverContent:{modelTurn:{parts:[part,part]}}})
+  assert.deepEqual(reasons,['Reply audio fell too far behind'])
+  assert.equal(source,last)
+  assert.equal(client.session.state.playback,'idle')
+  assert.ok(source.done)
   assert.equal(socket.readyState,3)
   assert.ok(released)
 })

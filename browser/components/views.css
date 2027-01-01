@@ -1,0 +1,96 @@
+/* A view can live anywhere inside the host. It owns no audio or page geometry. */
+:is(voice-pill, voice-arrival) {
+  --voice-blue:var(--accent,#174fba);
+  display:block;
+  container-type:inline-size;
+  color:var(--ink,#0f172a);
+  font:1rem/1.5 var(--font,system-ui,sans-serif);
+}
+:is(voice-pill, voice-arrival)[hidden], :is(voice-pill, voice-arrival) [hidden] { display:none !important }
+:is(voice-pill, voice-arrival) button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:white;
+  color:var(--voice-blue);
+  border:none;
+  border-radius:999px;
+  min-height:44px;
+  padding:0 .65rem;
+  cursor:pointer;
+  font:600 .875rem/1.2 var(--font,system-ui,sans-serif);
+}
+:is(voice-pill, voice-arrival) button:focus-visible { outline:3px solid var(--voice-blue); outline-offset:2px }
+:is(voice-pill, voice-arrival) [data-action=start] { padding:0; gap:12px; background:transparent }
+.disc {
+  display:grid;
+  place-items:center;
+  width:54px;
+  height:54px;
+  box-sizing:border-box;
+  border-radius:50%;
+  background:white;
+  border:1px solid #c7daf3;
+  box-shadow:0 5px 20px #2c5f9d24;
+}
+.disc svg { width:26px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round }
+[data-action=start]:enabled:hover .disc { box-shadow:0 0 0 4px #c3dcff }
+voice-pill .launch { text-align:right }
+voice-arrival .launch {
+  position:relative;
+  text-align:center;
+  background:linear-gradient(#f2f9ff,#fffbef 66%,#d0e9ff);
+  border-radius:16px;
+  padding:14px 8px 24px;
+}
+voice-arrival .horizon { width:100%; height:80%; position:absolute; inset:auto 0 0; border-radius:inherit; pointer-events:none }
+voice-arrival .question { display:block; position:relative; font-size:clamp(1.05rem,4cqi,1.4rem); line-height:1.26; letter-spacing:-.03em; margin-bottom:18px }
+voice-arrival [data-action=start] { position:relative }
+voice-arrival [data-action=start]:disabled { cursor:default; opacity:1 }
+voice-arrival .disc {
+  height:82px;
+  width:82px;
+  border:2px solid white;
+  box-shadow:0 0 0 7px #ffffff66,0 9px 24px #285f9a52;
+  background:radial-gradient(circle at 37% 23%,white 2%,#dcf6ff 23%,#94d8fa 43%,#649af2 71%,#dfeafd 82%);
+  color:#0c3574;
+}
+voice-arrival[data-mode=Speaking] .disc { box-shadow:0 0 0 6px #ffffffc9,0 0 0 9px #397bd4,0 0 0 16px #ffffff70 }
+voice-arrival[data-mode=Listening] .disc { box-shadow:0 0 0 4px white,0 0 0 7px #528fe1 }
+voice-arrival[data-mode=Muted] .disc { background:#f1f5f9; color:#334155; box-shadow:0 0 0 3px #94a3b8 }
+voice-arrival .disc :is(.mic-off,.output),
+voice-arrival:is([data-mode=Muted],[data-mode=Speaking]) .disc svg:first-child { display:none }
+voice-arrival[data-mode=Muted] .disc .mic-off,
+voice-arrival[data-mode=Speaking] .disc .output { display:block; width:32px }
+.voice-panel { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; position:relative }
+voice-arrival .voice-panel { margin-top:12px }
+.voice-bar {
+  display:flex;
+  gap:2px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  border-radius:28px;
+  padding:4px;
+  width:min(100%,340px);
+  background:#fff;
+  border:1px solid #c9d9ef;
+  box-shadow:0 5px 20px #2c5f9d1a;
+}
+.voice-bar .mode { font-size:.875rem; padding:0 8px; flex:1 }
+.voice-bar button { min-width:44px }
+.voice-bar button:hover, .voice-bar button[aria-expanded=true] { background:#eaf3ff }
+.voice-bar button:disabled { color:#59677c; cursor:default }
+.voice-bar [data-action=stop] { background:var(--voice-blue); color:white }
+.voice-bar [data-action=stop]:hover { background:#143d95 }
+.voice-panel [data-action=interrupt] { border:1px solid #779aca; order:1 }
+.voice-panel .caption { flex:1 0 100%; text-align:center; overflow-wrap:anywhere; max-height:220px; overflow:auto; font-size:.94rem }
+@container (min-width: 576px) {
+  .voice-panel [data-action=interrupt] { position:absolute; bottom:5px; left:calc(50% + 180px) }
+}
+@container (max-width: 380px) {
+  .voice-bar button { font-size:.8125rem; padding:0 7px }
+  .voice-bar .mode { font-size:.8125rem; padding:0 5px }
+}
+:is(voice-pill,voice-arrival) .part { display:none }
+.show-parts :is(voice-pill,voice-arrival) .part { display:block }

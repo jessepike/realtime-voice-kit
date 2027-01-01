@@ -1,8 +1,11 @@
+// Milliseconds. Shared by every capture path and by the calibration harness.
+export const timing = Object.freeze({ frame: 20, lookahead: 80, tail: 250, hold: 950, attack: 10, release: 30 })
+
 export function gate() {
   let floor = 0.004, frames = 0, last = -Infinity, open = false
   function sample(rms, now, speaking, stopped = -Infinity, muted = false) {
     if (muted) { frames = 0; open = false; return false }
-    const echo = speaking || now - stopped < 250
+    const echo = speaking || now - stopped < timing.tail
     const threshold = echo ? Math.max(.032, floor * 4.5) : Math.max(.015, floor * 2.5)
     if (rms >= threshold) {
       last = now
@@ -10,7 +13,7 @@ export function gate() {
     } else {
       frames = 0
       if (!open && !echo) floor = floor * .96 + Math.min(rms, .02) * .04
-      if (now - last > 950) open = false
+      if (now - last > timing.hold) open = false
     }
     return open
   }
@@ -50,34 +53,57 @@ export function draft(call) {
   return null
 }
 
-export function expiry(now, started, activity, hidden) {
+export function expiry(now, started, activity) {
   if (now - started >= 300000) return 'Session limit reached'
-  if (hidden != null && now - hidden >= 60000) return 'Tab inactive'
   if (now - activity >= 180000) return 'Idle session ended'
 }
 
+// What the last live session still blocks in the host. Manual entry and the offline preview never wait.
+export function holds(state, accepted = false) {
+  const local = state?.localRelease === 'failed'
+  const remote = state?.remoteTermination === 'unknown' && !accepted
+  return { local, remote, review: local, start: local || remote }
+}
+
+export const unchanged = Object.freeze({ error: 'Draft unchanged' })
+
 export function turns(send, execute) {
-  const seen = new Set(), finished = new Set()
-  let active = false, busy = 0, pending, generation = 0, closed = false
+  const seen = new Set(), finished = new Set(), born = new Map(), running = new Set()
+  let active = false, busy = 0, pending, turn = 0, epoch = 0, latest, closed = false
   function flush() {
     if (!closed && !active && !busy && pending) {
       send({ type: 'session.update', session: { type: 'realtime', ...pending } })
       pending = null
     }
   }
+  // Abort running calls and make every earlier response ineligible to write.
+  function revoke() {
+    epoch++
+    for (const controller of running) controller.abort()
+  }
   return {
     get busy() { return busy > 0 },
     get active() { return active },
+    get epoch() { return epoch },
     update(value) { pending = value; flush() },
-    close() { closed = true },
-    async event({ type, response }) {
+    revoke,
+    close() { closed = true; revoke() },
+    async event({ type, response }, since) {
       if (closed) return
-      if (type === 'input_audio_buffer.speech_started') generation++
-      if (type === 'response.created') { generation++; active = true }
+      if (type === 'input_audio_buffer.speech_started') revoke()
+      if (type === 'response.created') {
+        turn++
+        active = true
+        latest = epoch
+        if (response?.id) born.set(response.id, epoch)
+      }
       if (type !== 'response.done') return
+      const origin = since ?? born.get(response?.id) ?? latest ?? epoch
+      latest = undefined
       if (response?.id) {
         if (finished.has(response.id)) return
         finished.add(response.id)
+        born.delete(response.id)
       }
       active = false
       const batch = []
@@ -90,13 +116,19 @@ export function turns(send, execute) {
         }
       }
       if (!batch.length) { flush(); return }
-      const turn = generation
+      const current = turn
       busy++
       try {
         for (const item of batch) {
           if (closed) return
-          let result
-          try { result = await execute(item) } catch { result = { error: 'Tool failed' } }
+          let result = unchanged
+          if (origin === epoch) {
+            const controller = new AbortController()
+            running.add(controller)
+            try { result = await execute(item, controller.signal) }
+            catch { result = { error: 'Tool failed' } }
+            finally { running.delete(controller) }
+          }
           if (closed) return
           send({ type: 'conversation.item.create', item: {
             type: 'function_call_output', call_id: item.call_id, output: JSON.stringify(result)
@@ -106,7 +138,7 @@ export function turns(send, execute) {
         busy--
         flush()
       }
-      if (!closed && turn === generation && !active) {
+      if (!closed && current === turn && origin === epoch && !active) {
         active = true
         send({ type: 'response.create' })
       }

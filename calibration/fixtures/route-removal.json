@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "case": "route-removal",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "events": [
+    [0, "ready"],
+    [10, "tool.pending", ["a"]],
+    [20, "device.lost"],
+    [30, "tool.resolve", "a"]
+  ],
+  "expect": {"draft": [], "results": {}, "openTracks": 0, "ended": "Microphone disconnected", "localRelease": "released", "connections": 1}
+}

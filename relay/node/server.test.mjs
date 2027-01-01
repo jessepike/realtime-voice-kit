@@ -21,8 +21,8 @@ test('bound port drives asset, host and origin checks and local relay', async t 
   await once(server,'listening')
   const base = 'http://localhost:' + server.address().port
   const health = await get(base+'/api/health')
-  assert.deepEqual(await health.json(),{ok:true,providers:{openai:true,gemini:Boolean(process.env.GEMINI_API_KEY?.trim())}})
-  for (const path of ['/','/index.html','/showcase/showcase.mjs','/browser/variant-a-pill/', ...['style.css','app.mjs','logic.mjs','voice.mjs','gemini.mjs','pcm.mjs'].map(n => '/browser/variant-a-pill/' + n)]) {
+  assert.deepEqual(await health.json(),{ok:true,micCheck:true,providers:{openai:true,gemini:Boolean(process.env.GEMINI_API_KEY?.trim())}})
+  for (const path of ['/','/index.html','/showcase/showcase.mjs','/browser/variant-a-pill/', ...['style.css','app.mjs','logic.mjs','session.mjs','voice.mjs','gemini.mjs','pcm.mjs','gate.mjs','lookahead.mjs'].map(n => '/browser/variant-a-pill/' + n)]) {
     const res = await get(base+path)
     assert.equal(res.status,200)
     assert.ok((await res.text()).length)
@@ -38,4 +38,28 @@ test('bound port drives asset, host and origin checks and local relay', async t 
   assert.equal((await post('https://wrong.invalid')).status,401)
   for (const status of [200,200,200,429]) assert.equal((await post(base)).status,status)
   assert.equal(requests,3)
+})
+
+test('local microphone check serves only its page and bundled assets with connections disabled', async t => {
+  const server = localServer(0)
+  server.listen(0, 'localhost')
+  t.after(() => server.close())
+  await once(server, 'listening')
+  const base = 'http://localhost:' + server.address().port
+  for (const [path, mime] of [['', 'text/html'], ['/style.css', 'text/css'], ['/check.mjs', 'text/javascript']]) {
+    const reply = await fetch(base + '/mic-check' + path)
+    assert.equal(reply.status, 200)
+    assert.equal(reply.headers.get('content-type'), mime + '; charset=utf-8')
+    const directives = reply.headers.get('content-security-policy').split('; ')
+    for (const rule of ["default-src 'none'", "script-src 'self'", "frame-ancestors 'none'", "connect-src 'none'"]) {
+      assert.ok(directives.includes(rule))
+    }
+    assert.equal(reply.headers.get('cache-control'), 'no-store')
+    assert.ok((await reply.text()).length)
+  }
+  for (const path of ['/mic-check/', '/mic-check.html', '/mic-check?start', '/relay/node/mic-check-page.mjs',
+    '/relay/node/mic-check.mjs', '/mic-check/check.mjs?extra', '/mic-check/anything.css']) {
+    assert.equal((await fetch(base + path)).status, 404, path)
+  }
+  assert.equal((await fetch(base + '/mic-check', { method: 'POST' })).status, 404)
 })

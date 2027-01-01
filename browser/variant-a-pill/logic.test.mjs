@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { gate, turns, draft, expiry, captions } from './logic.mjs'
+import { gate, turns, draft, expiry, captions, holds } from './logic.mjs'
 
 test('quiet frames, hangover and immediate mute', () => {
   const sample = gate()
@@ -33,11 +33,19 @@ test('only bounded draft text is accepted', () => {
   for (const args of ['null','{','{"text":" "}','{"text":"a","seal":true}',JSON.stringify({ text:'a'.repeat(141) })])
     assert.equal(draft({ ...valid, arguments:args }),null)
 })
-test('session, idle and hidden limits are independent', () => {
-  assert.equal(expiry(300000,0,290000,null),'Session limit reached')
-  assert.equal(expiry(180000,0,0,null),'Idle session ended')
-  assert.equal(expiry(60000,0,0,0),'Tab inactive')
-  assert.equal(expiry(59999,0,0,0),undefined)
+test('session and idle limits are independent', () => {
+  assert.equal(expiry(300000,0,290000),'Session limit reached')
+  assert.equal(expiry(180000,0,0),'Idle session ended')
+  assert.equal(expiry(179999,0,0),undefined)
+})
+test('a failed local release and an unknown remote end hold different things', () => {
+  const state = (localRelease, remoteTermination) => ({ localRelease, remoteTermination })
+  assert.deepEqual(holds(undefined),{ local:false, remote:false, review:false, start:false })
+  assert.deepEqual(holds(state('released','unknown')),{ local:false, remote:true, review:false, start:true })
+  assert.equal(holds(state('released','unknown'),true).start,false)
+  assert.deepEqual(holds(state('failed','unknown'),true),{ local:true, remote:false, review:true, start:true })
+  assert.equal(holds(state('released','not-started')).start,false)
+  assert.equal(holds(state('pending','open')).start,false)
 })
 const done = { type:'response.done',response:{status:'completed',output:[{ type:'function_call',call_id:'one' }]} }
 test('coalesce updates across response and tool execution', async () => {

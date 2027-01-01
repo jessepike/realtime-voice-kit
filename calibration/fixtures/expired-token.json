@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "case": "expired-token",
+  "providers": [
+    "gemini"
+  ],
+  "note": "The provider closes the socket on an expired credential. No reconnect. A closed socket does not prove the session ended.",
+  "events": [
+    [0, "connecting"],
+    [10, "transport.closed"]
+  ],
+  "expect": {"openTracks": 0, "ended": "Disconnected", "localRelease": "released", "remoteTermination": "unknown", "connections": 1}
+}

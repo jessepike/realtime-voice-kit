@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "case": "permission-after-stop",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "events": [
+    [0, "permission.pending"],
+    [10, "stop"],
+    [20, "permission.granted"]
+  ],
+  "expect": {"openTracks": 0, "ended": "", "localRelease": "released", "remoteTermination": "not-started", "connections": 0}
+}

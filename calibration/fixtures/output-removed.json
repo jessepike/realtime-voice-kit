@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "case": "output-removed",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "note": "Stop before a reply can move from a headset to the speaker.",
+  "events": [
+    [0, "ready"],
+    [10, "tool.pending", ["a"]],
+    [20, "output.lost", "headset"],
+    [30, "tool.resolve", "a"]
+  ],
+  "expect": {"draft": [], "results": {}, "openTracks": 0, "ended": "Audio device disconnected", "localRelease": "released", "connections": 1}
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "case": "trailing-transcript-keeps-reply",
+  "providers": [
+    "gemini"
+  ],
+  "note": "Input transcription can trail the reply it prompted. Real barge-in during generation arrives as an interruption.",
+  "events": [
+    [0, "ready"],
+    [10, "speech"],
+    [20, "reply.started", "new"],
+    [30, "speech"]
+  ],
+  "expect": {"playback": "playing", "audible": true, "ended": null}
+}

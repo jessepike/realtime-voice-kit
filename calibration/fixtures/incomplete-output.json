@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "case": "incomplete-output",
+  "providers": [
+    "openai"
+  ],
+  "note": "Gemini has no incomplete-response form.",
+  "events": [
+    [0, "ready"],
+    [10, "tool.incomplete", ["a"]]
+  ],
+  "expect": {"draft": [], "results": {}, "continuations": {"openai": 0}}
+}

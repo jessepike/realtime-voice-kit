@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "case": "lost-focus",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "events": [
+    [0, "ready"],
+    [10, "tool.pending", ["a"]],
+    [20, "focus.lost"],
+    [30, "tool.resolve", "a"]
+  ],
+  "expect": {"draft": [], "results": {}, "openTracks": 0, "ended": "Page lost focus", "localRelease": "released", "remoteTermination": "unknown", "connections": 1}
+}

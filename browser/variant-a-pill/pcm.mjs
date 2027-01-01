@@ -1,4 +1,4 @@
-import { gate } from './logic.mjs'
+import { lookahead } from './lookahead.mjs'
 
 // Box-filter resampler from the device rate to 16 kHz, continuous across blocks.
 export function resampler(rate, emit) {
@@ -17,23 +17,16 @@ export function resampler(rate, emit) {
   }
 }
 
-// 16 kHz frames. Hold four 20 ms frames behind the level detector.
-export function encoder() {
-  let detector = gate(), queue = [], speaking = false, stopped = -Infinity, time = 0
-  return (frame, playback, muted) => {
-    time += 20
-    if (muted || (playback && !speaking)) {
-      queue = []
-      detector.reset()
-    }
-    if (!playback && speaking) stopped = time
-    speaking = playback
-    const rms = Math.sqrt(frame.reduce((s,x) => s + x*x,0) / frame.length)
-    const open = detector(rms,time,speaking,stopped,muted)
-    queue.push(muted ? new Float32Array(320) : frame)
-    const delayed = queue.length > 4 ? queue.shift() : null
-    const data = new DataView(new ArrayBuffer(640))
-    if (open && delayed) delayed.forEach((x,i) => data.setInt16(i*2,Math.round(Math.max(-1,Math.min(1,x))*32767),true))
+// Turns 20 ms frames at 16 kHz into gated PCM16 packets. Each frame is measured before older audio is released.
+export function encoder(core = lookahead(16000)) {
+  return frame => {
+    const settling = core.settling
+    for (const sample of frame) core.meter(sample)
+    const data = new DataView(new ArrayBuffer(frame.length * 2))
+    frame.forEach((sample, i) => {
+      const out = core.shift(settling ? 0 : sample)
+      data.setInt16(i * 2, Math.round(Math.max(-1, Math.min(1, out)) * 32767), true)
+    })
     return data.buffer
   }
 }
@@ -42,26 +35,34 @@ if (typeof registerProcessor === 'function') {
   registerProcessor('capture', class extends AudioWorkletProcessor {
     constructor() {
       super()
-      this.encode = encoder()
+      this.core = lookahead(16000)
       this.frame = new Float32Array(320)
-      this.offset = 0
-      this.push = resampler(sampleRate, sample => this.add(sample))
-      this.port.onmessage = ({data}) => {
-        this.speaking = data.speaking
-        this.muted = data.muted
-        if (data.muted) this.offset = 0
+      this.epoch = 0
+      this.restart()
+      this.port.onmessage = ({ data }) => {
+        if ('speaking' in data) this.core.play(data.speaking)
+        if ('epoch' in data) {
+          this.epoch = data.epoch
+          this.core.reset(data)
+          this.restart()
+        }
       }
+    }
+    // Drop the partial frame and the part-sample held by the resampler.
+    restart() {
+      this.offset = 0
+      this.encode = encoder(this.core)
+      this.push = resampler(sampleRate, sample => this.add(sample))
     }
     add(sample) {
       this.frame[this.offset++] = sample
       if (this.offset < 320) return
-      const packet = this.encode(this.frame,this.speaking,this.muted)
-      this.port.postMessage(packet,[packet])
       this.offset = 0
-      this.frame = new Float32Array(320)
+      const pcm = this.encode(this.frame)
+      this.port.postMessage({ epoch: this.epoch, pcm }, [pcm])
     }
-    process(inputs) {
-      for (const sample of inputs[0]?.[0] || []) this.push(sample)
+    process([input]) {
+      for (const sample of input[0] || []) this.push(sample)
       return true
     }
   })

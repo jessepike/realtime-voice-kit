@@ -11,7 +11,7 @@ export function session() {
     truncation: { type: 'retention_ratio', retention_ratio: 0.8 },
     audio: {
       input: {
-        transcription: { model: 'gpt-transcribe' },
+        transcription: null,
         turn_detection: { type: 'semantic_vad', eagerness: 'low', interrupt_response: true, create_response: true }
       },
       output: { voice: 'marin' }

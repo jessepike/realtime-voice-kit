@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "case": "committed-rows-survive-interruption",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "events": [
+    [0, "ready"],
+    [10, "tool.call", ["a"]],
+    [20, "speech"]
+  ],
+  "expect": {"draft": ["a"], "results": {"a": {"added": true}}}
+}
