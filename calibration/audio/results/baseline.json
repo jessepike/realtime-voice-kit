@@ -1,0 +1,1248 @@
+{
+ "version": 1,
+ "kind": "synthetic",
+ "label": "baseline-1f67adb7589d7aca",
+ "code": "1f67adb7589d7aca",
+ "fixtures": 1,
+ "harness": "79e92c3c796a3eb4",
+ "budgets": {
+  "kitFirstAudioP95Ms": 150,
+  "cutoffP95Ms": 300,
+  "localClearP95Ms": 100,
+  "bargeInRate": 0.95,
+  "echoRejection": 0.99,
+  "echoWindows": 100,
+  "leadingLossP95Ms": 40,
+  "lostSpeechRate": 0.05,
+  "prematureRate": 0.05,
+  "leak": 0.0001
+ },
+ "runs": [
+  {
+   "path": "default",
+   "provider": "openai",
+   "rate": 44100,
+   "pass": false,
+   "failed": [
+    "stall-speech: first sound lost",
+    "stall-speech: speech lost",
+    "rapid-unmute: earlier audio leaked",
+    "route-change: earlier audio leaked"
+   ],
+   "cases": {
+    "turns": {
+     "speech": {
+      "utterances": 10,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 10,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 874.5,
+       "p95": 887.9,
+       "max": 887.9
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 82.4,
+       "p95": 95.8,
+       "max": 95.8
+      }
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "soft-onset": {
+     "speech": {
+      "utterances": 10,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 10,
+       "p50": 30,
+       "p95": 40,
+       "max": 40
+      },
+      "lostRate": 0.0273
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 874,
+       "p95": 885.5,
+       "max": 885.5
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 81.9,
+       "p95": 93.4,
+       "max": 93.4
+      }
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "long-pause": {
+     "speech": {
+      "utterances": 20,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 20,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 1971.9,
+       "p95": 1981.3,
+       "max": 1981.3
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 79.8,
+       "p95": 89.2,
+       "max": 89.2
+      }
+     },
+     "hesitation": {
+      "pauses": 10,
+      "premature": 0
+     },
+     "quiet": {
+      "windows": 1,
+      "open": 0
+     }
+    },
+    "fan": {
+     "speech": {
+      "utterances": 6,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 6,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 6,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 6,
+       "p50": 883.4,
+       "p95": 1311.8,
+       "max": 1311.8
+      },
+      "kitMs": {
+       "n": 6,
+       "p50": 85.3,
+       "p95": 95.7,
+       "max": 95.7
+      }
+     },
+     "quiet": {
+      "windows": 14,
+      "open": 0
+     }
+    },
+    "speaker-low": {
+     "echo": {
+      "windows": 120,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "speaker-high": {
+     "echo": {
+      "windows": 120,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "speaker-overload": {
+     "echo": {
+      "windows": 40,
+      "open": 40,
+      "rejection": 0,
+      "falseProviderTurns": 4
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "overlap": {
+     "speech": {
+      "utterances": 20,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 20,
+       "p50": 0,
+       "p95": 10,
+       "max": 15
+      },
+      "lostRate": 0.0036
+     },
+     "interruption": {
+      "attempts": 20,
+      "stopped": 20,
+      "simulatedTotalMs": {
+       "n": 20,
+       "p50": 171,
+       "p95": 182,
+       "max": 186
+      },
+      "kitDetectionMs": {
+       "n": 20,
+       "p50": 70.6,
+       "p95": 81.7,
+       "max": 85.7
+      },
+      "localClearMs": {
+       "n": 20,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      }
+     },
+     "quiet": {
+      "windows": 20,
+      "open": 0
+     }
+    },
+    "stall-speech": {
+     "speech": {
+      "utterances": 10,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 10,
+       "p50": 140,
+       "p95": 140,
+       "max": 140
+      },
+      "lostRate": 0.1167
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 874.5,
+       "p95": 887.9,
+       "max": 887.9
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 82.4,
+       "p95": 95.8,
+       "max": 95.8
+      }
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "stall-reply": {
+     "echo": {
+      "windows": 45,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "silence": {
+     "quiet": {
+      "windows": 29,
+      "open": 0
+     }
+    },
+    "rapid-unmute": {
+     "leak": {
+      "peak": 0.17905
+     }
+    },
+    "route-change": {
+     "leak": {
+      "peak": 0.23484
+     }
+    },
+    "stop": {
+     "release": {
+      "localReleaseMs": 0,
+      "acknowledged": true,
+      "openTracks": 0,
+      "openContexts": 0,
+      "repeatingTimers": 0,
+      "draftChanges": 0,
+      "lateEffects": 0
+     }
+    }
+   }
+  },
+  {
+   "path": "default",
+   "provider": "gemini",
+   "rate": 44100,
+   "pass": false,
+   "failed": [
+    "rapid-unmute: earlier audio leaked",
+    "route-change: earlier audio leaked",
+    "backlog: old speech kept queueing"
+   ],
+   "cases": {
+    "turns": {
+     "speech": {
+      "utterances": 10,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 10,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 890.2,
+       "p95": 903.2,
+       "max": 903.2
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 87.2,
+       "p95": 99.2,
+       "max": 99.2
+      }
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "soft-onset": {
+     "speech": {
+      "utterances": 10,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 10,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 884.8,
+       "p95": 903.2,
+       "max": 903.2
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 85.6,
+       "p95": 99.2,
+       "max": 99.2
+      }
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "long-pause": {
+     "speech": {
+      "utterances": 20,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 20,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 1986.8,
+       "p95": 1999,
+       "max": 1999
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 83.7,
+       "p95": 94.9,
+       "max": 94.9
+      }
+     },
+     "hesitation": {
+      "pauses": 10,
+      "premature": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "fan": {
+     "speech": {
+      "utterances": 6,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 6,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 6,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 6,
+       "p50": 895,
+       "p95": 1329.5,
+       "max": 1329.5
+      },
+      "kitMs": {
+       "n": 6,
+       "p50": 90.6,
+       "p95": 98.7,
+       "max": 98.7
+      }
+     },
+     "quiet": {
+      "windows": 14,
+      "open": 0
+     }
+    },
+    "speaker-low": {
+     "echo": {
+      "windows": 120,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "speaker-high": {
+     "echo": {
+      "windows": 120,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "speaker-overload": {
+     "echo": {
+      "windows": 40,
+      "open": 40,
+      "rejection": 0,
+      "falseProviderTurns": 4
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "overlap": {
+     "speech": {
+      "utterances": 20,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 20,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "interruption": {
+      "attempts": 20,
+      "stopped": 20,
+      "simulatedTotalMs": {
+       "n": 20,
+       "p50": 144.6,
+       "p95": 156.7,
+       "max": 157.3
+      },
+      "kitDetectionMs": {
+       "n": 20,
+       "p50": 34.6,
+       "p95": 44,
+       "max": 44.5
+      },
+      "localClearMs": {
+       "n": 20,
+       "p50": 1.2,
+       "p95": 2.6,
+       "max": 2.9
+      }
+     },
+     "quiet": {
+      "windows": 20,
+      "open": 0
+     }
+    },
+    "stall-speech": {
+     "speech": {
+      "utterances": 10,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 10,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 890.2,
+       "p95": 903.2,
+       "max": 903.2
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 87.2,
+       "p95": 99.2,
+       "max": 99.2
+      }
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "stall-reply": {
+     "echo": {
+      "windows": 45,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "silence": {
+     "quiet": {
+      "windows": 29,
+      "open": 0
+     }
+    },
+    "rapid-unmute": {
+     "leak": {
+      "peak": 0.25721
+     }
+    },
+    "route-change": {
+     "leak": {
+      "peak": 0.23423
+     }
+    },
+    "stop": {
+     "release": {
+      "localReleaseMs": 0,
+      "acknowledged": true,
+      "openTracks": 0,
+      "openContexts": 0,
+      "repeatingTimers": 0,
+      "draftChanges": 0,
+      "lateEffects": 0
+     }
+    },
+    "backlog": {
+     "echo": {
+      "windows": 60,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     },
+     "backlog": {
+      "ended": "",
+      "endedAtMs": 44997
+     }
+    }
+   }
+  },
+  {
+   "path": "default",
+   "provider": "openai",
+   "rate": 48000,
+   "pass": false,
+   "failed": [
+    "soft-onset: first sound lost",
+    "stall-speech: first sound lost",
+    "stall-speech: speech lost",
+    "rapid-unmute: earlier audio leaked",
+    "route-change: earlier audio leaked"
+   ],
+   "cases": {
+    "turns": {
+     "speech": {
+      "utterances": 10,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 10,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 873.7,
+       "p95": 886.4,
+       "max": 886.4
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 82.7,
+       "p95": 95.7,
+       "max": 95.7
+      }
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "soft-onset": {
+     "speech": {
+      "utterances": 10,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 10,
+       "p50": 30,
+       "p95": 45,
+       "max": 45
+      },
+      "lostRate": 0.0269
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 873.4,
+       "p95": 885.8,
+       "max": 885.8
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 80.4,
+       "p95": 92.4,
+       "max": 92.4
+      }
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "long-pause": {
+     "speech": {
+      "utterances": 20,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 20,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 1969.4,
+       "p95": 1981.8,
+       "max": 1981.8
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 77.4,
+       "p95": 89.8,
+       "max": 89.8
+      }
+     },
+     "hesitation": {
+      "pauses": 10,
+      "premature": 0
+     },
+     "quiet": {
+      "windows": 1,
+      "open": 0
+     }
+    },
+    "fan": {
+     "speech": {
+      "utterances": 6,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 6,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 6,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 6,
+       "p50": 877.1,
+       "p95": 886.4,
+       "max": 886.4
+      },
+      "kitMs": {
+       "n": 6,
+       "p50": 83.8,
+       "p95": 95.7,
+       "max": 95.7
+      }
+     },
+     "quiet": {
+      "windows": 14,
+      "open": 0
+     }
+    },
+    "speaker-low": {
+     "echo": {
+      "windows": 120,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "speaker-high": {
+     "echo": {
+      "windows": 120,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "speaker-overload": {
+     "echo": {
+      "windows": 40,
+      "open": 40,
+      "rejection": 0,
+      "falseProviderTurns": 4
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "overlap": {
+     "speech": {
+      "utterances": 20,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 20,
+       "p50": 0,
+       "p95": 10,
+       "max": 10
+      },
+      "lostRate": 0.0022
+     },
+     "interruption": {
+      "attempts": 20,
+      "stopped": 20,
+      "simulatedTotalMs": {
+       "n": 20,
+       "p50": 168,
+       "p95": 178,
+       "max": 182
+      },
+      "kitDetectionMs": {
+       "n": 20,
+       "p50": 66.7,
+       "p95": 76.7,
+       "max": 80.7
+      },
+      "localClearMs": {
+       "n": 20,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      }
+     },
+     "quiet": {
+      "windows": 20,
+      "open": 0
+     }
+    },
+    "stall-speech": {
+     "speech": {
+      "utterances": 10,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 10,
+       "p50": 140,
+       "p95": 145,
+       "max": 145
+      },
+      "lostRate": 0.1179
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 873.7,
+       "p95": 886.4,
+       "max": 886.4
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 82.7,
+       "p95": 95.7,
+       "max": 95.7
+      }
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "stall-reply": {
+     "echo": {
+      "windows": 45,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "silence": {
+     "quiet": {
+      "windows": 29,
+      "open": 0
+     }
+    },
+    "rapid-unmute": {
+     "leak": {
+      "peak": 0.24223
+     }
+    },
+    "route-change": {
+     "leak": {
+      "peak": 0.23282
+     }
+    },
+    "stop": {
+     "release": {
+      "localReleaseMs": 0,
+      "acknowledged": true,
+      "openTracks": 0,
+      "openContexts": 0,
+      "repeatingTimers": 0,
+      "draftChanges": 0,
+      "lateEffects": 0
+     }
+    }
+   }
+  },
+  {
+   "path": "default",
+   "provider": "gemini",
+   "rate": 48000,
+   "pass": false,
+   "failed": [
+    "rapid-unmute: earlier audio leaked",
+    "route-change: earlier audio leaked",
+    "backlog: old speech kept queueing"
+   ],
+   "cases": {
+    "turns": {
+     "speech": {
+      "utterances": 10,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 10,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 888.1,
+       "p95": 900.4,
+       "max": 900.4
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 86.9,
+       "p95": 99.6,
+       "max": 99.6
+      }
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "soft-onset": {
+     "speech": {
+      "utterances": 10,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 10,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 882.1,
+       "p95": 900.4,
+       "max": 900.4
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 83.1,
+       "p95": 95.2,
+       "max": 95.2
+      }
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "long-pause": {
+     "speech": {
+      "utterances": 20,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 20,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 1984.1,
+       "p95": 1996.4,
+       "max": 1996.4
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 81.1,
+       "p95": 92.5,
+       "max": 92.5
+      }
+     },
+     "hesitation": {
+      "pauses": 10,
+      "premature": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "fan": {
+     "speech": {
+      "utterances": 6,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 6,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 6,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 6,
+       "p50": 890.4,
+       "p95": 900.1,
+       "max": 900.1
+      },
+      "kitMs": {
+       "n": 6,
+       "p50": 88.7,
+       "p95": 99.6,
+       "max": 99.6
+      }
+     },
+     "quiet": {
+      "windows": 14,
+      "open": 0
+     }
+    },
+    "speaker-low": {
+     "echo": {
+      "windows": 120,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "speaker-high": {
+     "echo": {
+      "windows": 120,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "speaker-overload": {
+     "echo": {
+      "windows": 40,
+      "open": 40,
+      "rejection": 0,
+      "falseProviderTurns": 4
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "overlap": {
+     "speech": {
+      "utterances": 20,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 20,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "interruption": {
+      "attempts": 20,
+      "stopped": 20,
+      "simulatedTotalMs": {
+       "n": 20,
+       "p50": 144.3,
+       "p95": 156.6,
+       "max": 157
+      },
+      "kitDetectionMs": {
+       "n": 20,
+       "p50": 34,
+       "p95": 43.3,
+       "max": 44.3
+      },
+      "localClearMs": {
+       "n": 20,
+       "p50": 1,
+       "p95": 2.6,
+       "max": 2.6
+      }
+     },
+     "quiet": {
+      "windows": 20,
+      "open": 0
+     }
+    },
+    "stall-speech": {
+     "speech": {
+      "utterances": 10,
+      "missed": 0,
+      "leadingLossMs": {
+       "n": 10,
+       "p50": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "lostRate": 0
+     },
+     "firstAudio": {
+      "turns": 10,
+      "missing": 0,
+      "simulatedTotalMs": {
+       "n": 10,
+       "p50": 888.1,
+       "p95": 900.4,
+       "max": 900.4
+      },
+      "kitMs": {
+       "n": 10,
+       "p50": 86.9,
+       "p95": 99.6,
+       "max": 99.6
+      }
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "stall-reply": {
+     "echo": {
+      "windows": 45,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     }
+    },
+    "silence": {
+     "quiet": {
+      "windows": 29,
+      "open": 0
+     }
+    },
+    "rapid-unmute": {
+     "leak": {
+      "peak": 0.25993
+     }
+    },
+    "route-change": {
+     "leak": {
+      "peak": 0.23267
+     }
+    },
+    "stop": {
+     "release": {
+      "localReleaseMs": 0,
+      "acknowledged": true,
+      "openTracks": 0,
+      "openContexts": 0,
+      "repeatingTimers": 0,
+      "draftChanges": 0,
+      "lateEffects": 0
+     }
+    },
+    "backlog": {
+     "echo": {
+      "windows": 60,
+      "open": 0,
+      "rejection": 1,
+      "falseProviderTurns": 0
+     },
+     "quiet": {
+      "windows": 0,
+      "open": 0
+     },
+     "backlog": {
+      "ended": "",
+      "endedAtMs": 44997
+     }
+    }
+   }
+  }
+ ],
+ "unknown": [
+  "acoustic echo cancellation",
+  "real microphones, speakers and Bluetooth",
+  "browser scheduling and glitches",
+  "provider turn detection, delay and interruption",
+  "intelligibility"
+ ]
+}

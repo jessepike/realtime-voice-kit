@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "case": "permission-prompt-takes-focus",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "note": "The prompt may hold focus for a while before and just after the grant.",
+  "events": [
+    [0, "permission.pending"],
+    [10, "focus.lost"],
+    [4000, "ready"],
+    [4500, "focus.returned"],
+    [9000, "wait"]
+  ],
+  "expect": {"openTracks": 1, "ended": null, "connections": 1}
+}

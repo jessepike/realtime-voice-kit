@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "case": "late-playback-stop",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "events": [
+    [0, "ready"],
+    [10, "reply.started", "old"],
+    [20, "speech.interrupting"],
+    [30, "reply.started", "new"],
+    [40, "reply.stopped", "old"]
+  ],
+  "expect": {"playback": "playing", "audible": true, "status": "Speaking", "ended": null}
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "case": "cancelled-reply-pending-edit",
+  "providers": [
+    "openai"
+  ],
+  "note": "Cancellation arrives with no speech notice.",
+  "events": [
+    [0, "ready"],
+    [10, "tool.pending", ["a"]],
+    [20, "reply.started", "next"],
+    [30, "reply.cancelled", "next"],
+    [40, "tool.resolve", "a"]
+  ],
+  "expect": {"draft": [], "results": {"a": {"error": "Draft unchanged"}}, "continuations": {"openai": 0}, "playback": "idle", "audible": false}
+}

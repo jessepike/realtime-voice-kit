@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "case": "duplicate-ids-two-tools",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "events": [
+    [0, "ready"],
+    [10, "tool.call", ["a", "a", "b"]],
+    [20, "tool.call", ["b"]]
+  ],
+  "expect": {"draft": ["a", "b"], "results": {"a": {"added": true}, "b": {"added": true}}, "continuations": {"openai": 1, "gemini": 0}, "batches": {"openai": 0, "gemini": 1}}
+}

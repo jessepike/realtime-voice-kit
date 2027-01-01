@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "case": "speech-pending-with-cancel",
+  "providers": [
+    "gemini"
+  ],
+  "note": "OpenAI sends no cancellation IDs for completed calls.",
+  "events": [
+    [0, "ready"],
+    [10, "tool.pending", ["a"]],
+    [20, "tool.cancel", ["a"]],
+    [21, "speech"],
+    [30, "tool.resolve", "a"]
+  ],
+  "expect": {"draft": [], "results": {}, "continuations": {"gemini": 0}}
+}

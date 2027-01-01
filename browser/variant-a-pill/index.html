@@ -6,6 +6,8 @@
   <title>Field notes · Meeting checklist</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../components/views.css">
+  <script type="module" src="../components/views.mjs"></script>
   <script type="module" src="app.mjs"></script>
 </head>
 <body>
@@ -21,31 +23,29 @@
     </form>
     <button id="preview">Preview simulated voice offline</button>
     <p id="nokey" role="status" hidden></p>
-    <p id="static" hidden><a href="https://github.com/jessepike/realtime-voice-kit#five-minute-start">Static preview · Run the local relay for live voice</a></p>
+    <p id="static" hidden><a id="setup" href="../../README.md#five-minute-start">Static preview · Run the local relay for live voice</a></p>
   </div>
   <section aria-label="Draft items">
     <div class="row"><h2>Draft</h2><output id="count"></output></div>
     <ul id="items"></ul>
-    <div class="row"><button id="review">Review draft</button><span id="receipt" role="status"></span></div>
+    <div class="row"><button id="review">Review draft</button><span id="receipt" tabindex="-1"></span></div>
   </section>
   <label>Live provider <select id="provider" disabled><option value="openai">OpenAI Realtime</option><option value="gemini">Gemini Live</option></select></label>
-  <footer>Changes stay in this tab. Starting voice sends audio to the selected provider for replies and transcription. Usage may incur charges. Use sample details only.</footer>
+  <footer>Changes stay in this tab. Starting voice sends audio to the selected provider. Captions show the assistant only. Usage may incur charges. Use sample details only.</footer>
   <p id="notice" role="alert"></p>
+  <div id="recovery" role="status">
+    <p id="local" hidden>The microphone may still be open. Review and live voice stay off until it is released. If trying again does not help, close this tab. You can keep editing.</p>
+    <button id="retry" hidden>Try releasing again</button>
+    <p id="remote" hidden>Microphone released. The provider has not confirmed that the last voice session ended, so live voice is on hold. Check your provider usage if unsure.</p>
+    <button id="allow" hidden>Allow another live session</button>
+  </div>
 </main>
-<button id="start" class="glass" aria-label="Start voice" title="Start voice" disabled>
-  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="4" width="8" height="15" rx="4"/><path d="M8 15a8 8 0 0 0 16 0M16 23v5M12 28h8"/></svg>
-</button>
-<aside hidden aria-label="Voice session">
+<aside aria-label="Voice session">
   <div id="sheet" class="glass" hidden>
     <label><input type="checkbox" id="brief"> Short replies</label>
-    <strong id="simulation" hidden>Simulation · Mic off</strong><div id="log" role="log"></div>
+    <strong>Assistant captions</strong> <strong id="simulation" hidden>Simulation · Mic off</strong><div id="log" role="log"></div>
   </div>
-  <div class="glass pill">
-    <span role="status" id="state"></span>
-    <button id="mute" disabled>Mute</button>
-    <button id="captions" aria-controls="sheet" aria-expanded="false" aria-label="CC transcript">CC</button>
-    <button id="stop">Stop</button>
-  </div>
+  <voice-pill id="controls" captions-id="sheet"></voice-pill>
 </aside>
 <audio autoplay playsinline></audio>
 <dialog aria-labelledby="title">

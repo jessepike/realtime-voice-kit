@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audio calibration results, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "kind", "label", "code", "fixtures", "harness", "budgets", "runs", "unknown"],
+  "properties": {
+    "version": { "const": 1 },
+    "kind": { "enum": ["synthetic", "physical-local", "provider"] },
+    "label": { "type": "string" },
+    "code": { "type": "string" },
+    "fixtures": { "const": 1 },
+    "harness": { "type": "string" },
+    "budgets": { "type": "object" },
+    "unknown": { "type": "array", "items": { "type": "string" } },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "provider", "rate", "pass", "failed", "cases"],
+        "properties": {
+          "path": { "enum": ["default", "worklet", "timer", "control-open", "control-closed"] },
+          "provider": { "enum": ["openai", "gemini"] },
+          "rate": { "enum": [44100, 48000] },
+          "pass": { "type": "boolean" },
+          "failed": { "type": "array", "items": { "type": "string" } },
+          "cases": { "type": "object" }
+        }
+      }
+    }
+  }
+}

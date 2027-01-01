@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "case": "manual-edit-revision",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "events": [
+    [0, "ready"],
+    [10, "tool.pending", ["a"]],
+    [20, "manual.edit"],
+    [30, "tool.resolve", "a"]
+  ],
+  "expect": {"draft": [], "results": {"a": {"error": "Draft unchanged"}}}
+}

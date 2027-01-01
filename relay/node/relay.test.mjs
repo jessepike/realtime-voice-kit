@@ -23,7 +23,7 @@ test('SDP uses fixed model, server auth and bounded audio session', async () => 
   const sent = JSON.parse(options.body.get('session'))
   assert.equal(sent.truncation.retention_ratio, .8)
   assert.equal(sent.model, 'gpt-realtime-2.1')
-  assert.equal(sent.audio.input.transcription.model, 'gpt-transcribe')
+  assert.equal(sent.audio.input.transcription, null)
   assert.equal(sent.max_output_tokens, 1024)
   assert.match(result.headers.get('cache-control'), /no-store/)
 })

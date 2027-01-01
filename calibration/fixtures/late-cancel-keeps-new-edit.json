@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "case": "late-cancel-keeps-new-edit",
+  "providers": [
+    "openai"
+  ],
+  "events": [
+    [0, "ready"],
+    [10, "reply.started", "old"],
+    [20, "speech"],
+    [30, "tool.pending", ["a"]],
+    [40, "reply.cancelled", "old"],
+    [50, "tool.resolve", "a"]
+  ],
+  "expect": {"draft": ["a"], "results": {"a": {"added": true}}, "continuations": {"openai": 1}}
+}

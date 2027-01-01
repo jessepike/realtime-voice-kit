@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "case": "mute-immediate-unmute",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "events": [
+    [0, "ready"],
+    [500, "capture.speech"],
+    [600, "mute"],
+    [601, "unmute"],
+    [625, "capture.speech"]
+  ],
+  "expect": {"preMuteAudioAfterUnmute": false, "openTracks": 1, "ended": null}
+}

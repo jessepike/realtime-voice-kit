@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "case": "hidden-tab",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "note": "Release is immediate. There is no hidden grace period.",
+  "events": [
+    [0, "ready"],
+    [10, "hidden"],
+    [11, "wait"]
+  ],
+  "expect": {"openTracks": 0, "ended": "Tab inactive", "localRelease": "released", "remoteTermination": "unknown", "connections": 1}
+}

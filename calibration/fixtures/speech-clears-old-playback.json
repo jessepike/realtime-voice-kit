@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "case": "speech-clears-old-playback",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "events": [
+    [0, "ready"],
+    [10, "reply.started", "old"],
+    [20, "speech"]
+  ],
+  "expect": {"playback": "idle", "audible": false, "ended": null}
+}

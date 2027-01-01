@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "case": "speech-pending-without-cancel",
+  "providers": [
+    "openai",
+    "gemini"
+  ],
+  "events": [
+    [0, "ready"],
+    [10, "tool.pending", ["a", "b"]],
+    [20, "speech"],
+    [30, "tool.resolve", "a"],
+    [40, "tool.resolve", "b"]
+  ],
+  "expect": {"draft": [], "results": {"a": {"error": "Draft unchanged"}, "b": {"error": "Draft unchanged"}}, "continuations": {"openai": 0, "gemini": 0}}
+}

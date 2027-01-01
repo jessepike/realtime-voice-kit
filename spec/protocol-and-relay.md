@@ -9,7 +9,7 @@ Both paths reject queries, compressed input and bodies over 64 KiB. SDP must con
 
 ## Models
 
-The default session uses `gpt-realtime-2.1` (lower cost: `gpt-realtime-2.1-mini`) with `gpt-transcribe` as `audio.input.transcription.model` and `max_output_tokens` 1024, or 256 for short replies. The higher limits leave room for reasoning tokens so a tool call is not cut off as incomplete. `gpt-transcribe` transcribes committed turns. `gpt-live-1.2` covers full-duplex audio with video and is not used here. See the unproven transcription pairing under [current models](../README.md#current-models).
+The default session uses `gpt-realtime-2.1` (lower cost: `gpt-realtime-2.1-mini`) with `audio.input.transcription` set to `null` and `max_output_tokens` 1024, or 256 for short replies. The higher limits leave room for reasoning tokens so a tool call is not cut off as incomplete. Input transcription is off because the transcription model checked for this kit is documented for WebSocket sessions and this path is WebRTC. Captions show the assistant only. `gpt-live-1.2` covers full-duplex audio with video and is not used here.
 
 ## Local health check
 
@@ -38,4 +38,4 @@ Browser A posts exactly `{}` as JSON to `/api/gemini/token`. The same authentica
 
 The relay projects the credential name and bound setup as `{ token, setup }`. Reject invalid names and key reflection. The client opens `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained` with the encoded token in access_token. Never log the socket URL. Allow only that provider origin in connect-src. Send `{ setup }` once and wait for setupComplete before transmitting. There is no automatic reconnect or provider fallback.
 
-The [Google token guide](https://ai.google.dev/gemini-api/docs/ephemeral-tokens) describes v1beta, which both endpoints use. Google also offers WebRTC through its Live Interactions API, including `gemini-live-duplex-1` for overlapping audio and vision. This kit's Gemini adapter uses the constrained WebSocket and PCM path. Mocked exchanges do not prove provider acceptance, so verify the model, token response and socket together before enabling live use.
+The [Google token guide](https://ai.google.dev/gemini-api/docs/ephemeral-tokens) describes v1beta, which both endpoints use. Google also offers WebRTC through its Live Interactions API, including `gemini-live-duplex-1` for overlapping audio and vision. Google's `js-genai` SDK source still carries a warning that ephemeral tokens are supported only on v1alpha, which disagrees with the token guide. The kit stays on v1beta `auth_tokens` and `BidiGenerateContentConstrained`, and only a live trial can settle it. This kit's Gemini adapter uses the constrained WebSocket and PCM path. Mocked exchanges do not prove provider acceptance, so verify the model, token response and socket together before enabling live use.

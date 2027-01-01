@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "case": "late-old-reply",
+  "providers": [
+    "openai"
+  ],
+  "note": "Gemini messages carry no reply ID.",
+  "events": [
+    [0, "ready"],
+    [10, "reply.started", "old"],
+    [20, "speech"],
+    [30, "caption.late", "old"],
+    [40, "reply.late-start", "old"],
+    [50, "reply.cancelled", "old"]
+  ],
+  "expect": {"captions": 0, "playback": "idle", "audible": false, "ended": null}
+}
